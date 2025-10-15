@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>NPTEL Psychology of Learning Dynamic Quiz</title>
+    <style>
+        /* --- General Styling --- */
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 0; background-color: #f7f9fc; color: #333; }
+        .container { max-width: 1000px; margin: 0 auto; padding: 20px; }
+        h1 { color: #004d40; text-align: center; border-bottom: 3px solid #004d40; padding-bottom: 15px; margin-bottom: 30px; }
+
+        /* --- Navigation (Week Selector) --- */
+        .nav-bar { display: flex; flex-wrap: wrap; justify-content: center; margin-bottom: 40px; }
+        .nav-bar a {
+            text-decoration: none;
+            color: #fff;
+            background-color: #00796b;
+            padding: 10px 15px;
+            margin: 5px;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: background-color 0.2s, transform 0.1s;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        .nav-bar a:hover {
+            background-color: #004d40;
+            transform: translateY(-2px);
+        }
+
+        /* --- Question Cards --- */
+        .week-section { margin-top: 40px; padding-top: 20px; border-top: 2px solid #ccc; }
+        .week-section h2 { color: #00796b; text-align: center; margin-bottom: 25px; padding: 10px; background-color: #e0f2f1; border-radius: 8px; }
+
+        .question-container { 
+            border: 1px solid #e0e0e0; 
+            background-color: #ffffff;
+            padding: 20px; 
+            margin-bottom: 25px; 
+            border-radius: 10px; 
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        }
+        .question-container p { font-size: 1.15em; font-weight: 600; margin-bottom: 15px; color: #444; }
+        
+        /* --- Options Styling --- */
+        .option {
+            padding: 12px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+        .option:hover { background-color: #f0f8ff; border-color: #00a69a; }
+        
+        /* --- Feedback Colors --- */
+        .correct { 
+            background-color: #d4edda !important; 
+            border-color: #00695c !important; 
+            color: #004d40 !important; 
+            font-weight: bold; 
+            cursor: default;
+        } 
+        .incorrect { 
+            background-color: #f8d7da !important; 
+            border-color: #c63737 !important; 
+            color: #721c24 !important; 
+            font-weight: bold; 
+            cursor: default;
+        } 
+        .answered { pointer-events: none; } /* Disable further clicks on answered question */
+        
+        /* Hide all week sections by default, except the first one or if we use anchors */
+        .week-section { display: none; }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>NPTEL Psychology of Learning - Interactive Practice Quiz</h1>
+
+        <div class="nav-bar">
+            <a href="#week0" onclick="showWeek('week0')">Week 0</a>
+            <a href="#week1" onclick="showWeek('week1')">Week 1</a>
+            <a href="#week2" onclick="showWeek('week2')">Week 2</a>
+            <a href="#week3" onclick="showWeek('week3')">Week 3</a>
+            <a href="#week4" onclick="showWeek('week4')">Week 4</a>
+            <a href="#week5" onclick="showWeek('week5')">Week 5</a>
+            <a href="#week6" onclick="showWeek('week6')">Week 6</a>
+            <a href="#week7" onclick="showWeek('week7')">Week 7</a>
+            <a href="#week8" onclick="showWeek('week8')">Week 8</a>
+            <a href="#week9" onclick="showWeek('week9')">Week 9</a>
+            <a href="#week10" onclick="showWeek('week10')">Week 10</a>
+            <a href="#week11" onclick="showWeek('week11')">Week 11</a>
+        </div>
+
+        <script id="quiz-data" type="application/json">
+        {
+          "week0": [
+            {"text": "1) What is Psychology?", "options": ["A. A Science subject", "B. Is objective perception", "C. An art of living", "D. A thought process", "E. A study of cognitive processes & behavior"], "answer": "E"},
+            {"text": "2) A broad field of study that explores a variety of questions about thoughts, feelings and actions is -------?", "options": ["A. Society", "B. Globalization", "C. Psychology", "D. Social Science", "E. Human Development"], "answer": "C"},
+            {"text": "3) A systematic assessment that provides information on political views, consumer buying habits and many other topics is called--------------?", "options": ["A. Standardized test.", "B. Projects", "C. Experiments", "D. Survey", "E. Psychological tests"], "answer": "D"},
+            {"text": "4) The word Psyche means -------------?", "options": ["A. Body or physique", "B. Mind or soul", "C. Science & spirituality", "D. Mental health", "E. Neuropsychology"], "answer": "B"},
+            {"text": "5) Who established psychology laboratory in Germany?", "options": ["A. B.F. Skinner", "B. J. Thorndike", "C. Sigmund Freud", "D. David Kolb", "E. Wilhelm Wundt"], "answer": "E"},
+            {"text": "6) To help people to function effectively and fulfill their own unique potential” is the aim of--------------?", "options": ["A. Humanistic psychology", "B. Social Psychiatry", "C. Philosophy", "D. Development studies", "E. Sustainable development"], "answer": "A"},
+            {"text": "7) Behaviorists use a learning process to change abnormal behavior is called------------?", "options": ["A. Rationalism", "B. Experiential intervention", "C. Gestalt mechanism", "D. Hypotheses verification", "E. Conditioning"], "answer": "E"},
+            {"text": "8) The study of changes in behavior during life time is called ----------.", "options": ["A. Behaviorism", "B. Individual difference", "C. Developmental Psychology", "D. Maturational theory", "E. Genetics or Heredity"], "answer": "C"},
+            {"text": "9) The study of differences and similarities in the behavior of animals of different species is called ------------------------.", "options": ["A. Sociology", "B. Social work", "C. Rehabilitation studies", "D. Comparative Psychology", "E. Cultural Psychology"], "answer": "D"}
+          ],
+          "week1": [
+            {"text": "1) Which of the following is true regarding learning in psychology?", "options": ["A. The psychology of learning focuses on how people learn and how they interact with the environments in which they have not learnt", "B. Learning does not involve any changes in the organism", "C. Learning is a relatively temporary change in behavior", "D. none of the given"], "answer": "D"},
+            {"text": "2) In order to say that learning has occurred, a/an ___ must occur during the lifetime of the organism.", "options": ["A. hidden change in behavior", "B. small change in personality", "C. visible change in emotions", "D. observable change in behavior"], "answer": "D"},
+            {"text": "3) Learning changes the ___ through the process of continuous interactions between the learner and the external environment.", "options": ["A. physical structure of the brain", "B. chemical structure of neurons", "C. physical structure of the heart", "D. chemical structure of the spinal cord"], "answer": "A"},
+            {"text": "4) Watson, one of the first psychologists to study learning and behavior is known for the ____.", "options": ["A. Little Albert experiment", "B. Little John experiment", "C. Little Robert experiment", "D. Little Johnny experiment"], "answer": "A"},
+            {"text": "5) Which of the following is not explored and described by the psychology of learning?", "options": ["A. principles of motivation", "B. principles of forgetting", "C. principles of genetic disorders", "D. principles of memory", "E. principles of retention"], "answer": "C"},
+            {"text": "6) The state of ___ may be valuable at the start of a learning experience.", "options": ["A. conscious incompetence", "B. unconscious incompetence", "C. conscious over-competence", "D. unconscious over-competence"], "answer": "A"},
+            {"text": "7) ___ is the decrease in the response that an organism gives to a stimulus to which it is exposed in numerous trials or occasions.", "options": ["A. Habituation", "B. Sensitization", "C. Forgetting", "D. Meaningful learning"], "answer": "A"},
+            {"text": "8) Cooperative learning is shaped by three crucial elements. Which of the following is one of them?", "options": ["A. formation of heterogeneous groups", "B. positive interdependence", "C. individual responsibility", "D. all of the given"], "answer": "D"},
+            {"text": "9) Which of the following psychologists is an important contributor to the concept of observational learning?", "options": ["A. Watson", "B. Dewey", "C. Bruner", "D. Bandura"], "answer": "D"},
+            {"text": "10) Which of the following is not considered a pioneer of the behaviorism school of thought in psychology?", "options": ["A. Watson", "B. Skinner", "C. Freud", "D. Pavlov"], "answer": "C"}
+          ],
+          "week2": [
+            {"text": "1) ___ is known as the father of modern psychology.", "options": ["A. Sigmund Freud", "B. Wilhelm Wundt", "C. John Watson", "D. Lev Vygotsky"], "answer": "B"},
+            {"text": "2) Cognitivists objected to behaviorists because they felt that behaviorists ignored the important role of ___.", "options": ["A. genetics", "B. emotions", "C. thinking", "D. stimulus reaction"], "answer": "C"},
+            {"text": "3) ___ is viewed as the mainstream for all research on learning designs.", "options": ["A. Psychoanalysis", "B. Positive psychology", "C. Cognitivism", "D. Evolutionary psychology"], "answer": "C"},
+            {"text": "4) ___ is a perspective in psychology focusing on the belief that human consciousness cannot be broken down into its elements and is based on the concept of a ‘whole’.", "options": ["A. Cognitivism", "B. Behaviorism", "C. Gestalt psychology", "D. Positive psychology"], "answer": "C"},
+            {"text": "5) Theory of multiple intelligences is given by ___.", "options": ["A. Howard Gardner", "B. Edward C. Tolman", "C. German Gestalt", "D. Robert J. Sternberg"], "answer": "A"},
+            {"text": "6) The general intelligence factor, also known as g, is what intelligence tests typically measure and refers only to ___ intelligence.", "options": ["A. academic", "B. practical", "C. linguistic", "D. kinesthetic"], "answer": "A"},
+            {"text": "7) Cognitive evaluation for planning, attention, simultaneous, and successive processing of individuals can be done through CAS based on PASS theory. CAS here stands for ___.", "options": ["A. Cognitive Achievement System", "B. Cognitive Ability System", "C. Cognitive Appraisal System", "D. Cognitive Assessment System"], "answer": "D"},
+            {"text": "8) BBL is a new science that shapes the learning process and is an approach that is based on the structure and function of the human brain. BBL stands for ___.", "options": ["A. Biological based learning", "B. Brain based learning", "C. Biological battery learning", "D. Brain biology learning"], "answer": "B"},
+            {"text": "9) Gagne’s Conditions of Learning is also known as ___ Events of Instruction.", "options": ["A. nine", "B. five", "C. ten", "D. seven"], "answer": "A"},
+            {"text": "10) Which of the following is not a type of constructivism?", "options": ["A. biological", "B. cognitive", "C. social", "D. radical"], "answer": "A"}
+          ],
+          "week3": [
+            {"text": "1) Which of the following is not one of the three major processes involved in memory?", "options": ["A. encoding", "B. retrieval", "C. storage", "D. imagination"], "answer": "D"},
+            {"text": "2) ___ refers to changing information into a usable form.", "options": ["A. Storage", "B. Recall", "C. Encoding", "D. Recollection", "E. Forgetting"], "answer": "C"},
+            {"text": "3) ___ refers to a range of mental processes relating to the acquisition, storage, manipulation and retrieval of information.", "options": ["A. Cognition", "B. Construction", "C. Encoding", "D. Thinking"], "answer": "A"},
+            {"text": "4) Which of the following is a challenge faced by people with social cognition deficits?", "options": ["A. talking too much to people", "B. responding to well to people", "C. difficulty in reading facial expressions", "D. difficulty in getting good academic scores"], "answer": "C"},
+            {"text": "5) Which of the following is not true about the assumptions underlying the Information Processing View of Learning?", "options": ["A. Information processing is analogous to computer processing", "B. The human information processing system is interactive", "C. There is no limit on how much information can be processed at each stage", "D. Information is processed in steps"], "answer": "C"},
+            {"text": "6) ___ prevents the quick disappearance of information from short term memory", "options": ["A. Rehearsal", "B. Encoding", "C. Retrieval", "D. None of the given"], "answer": "A"},
+            {"text": "7) The Multicomponent Model of Working Memory is largely attributed to the work by ___", "options": ["A. Atkinson & Shiffrin", "B. Baddeley", "C. Piaget", "D. Craik & Lockhart"], "answer": "B"},
+            {"text": "8) ___ memory refers to the events that can be reported from a person’s life.", "options": ["A. Episodic", "B. Semantic", "C. Procedural", "D. None of the given"], "answer": "A"},
+            {"text": "9) The memory capacity depends on which of the following?", "options": ["A. complexity of the synapses", "B. spatial and temporal correlations between memories", "C. specific way memories are retrieved", "D. all of the given"], "answer": "D"},
+            {"text": "10) Which of the following is not one of the three measurable dimensions of cognitive load?", "options": ["A. mental effort", "B. mental load", "C. physical effort", "D. performance"], "answer": "C"}
+          ],
+          "week4": [
+            {"text": "1) The three main types of thinking in psychology include the following except ___.", "options": ["A. symbolic", "B. creative", "C. divergent", "D. convergent"], "answer": "D"},
+            {"text": "2) Young children engaging in imaginative play often engage in ___ thinking.", "options": ["A. creative", "B. divergent", "C. symbolic", "D. convergent"], "answer": "C"},
+            {"text": "3) Which of the following is a way in which we think?", "options": ["A. in verbal symbols", "B. in mathematical symbols", "C. in gestures and movements", "D. all of the given"], "answer": "D"},
+            {"text": "4) People experience the ___ experience when they find the solution to a problem suddenly that had been in their mind for hours or days, late.", "options": ["A. ‘’oh no’’", "B. ‘’wow’’", "C. “aha”", "D. none of the given"], "answer": "C"},
+            {"text": "5) ___ knowledge refers to knowledge of terminology and specific details.", "options": ["A. factual", "B. conceptual", "C. procedural", "D. metacognitive"], "answer": "A"},
+            {"text": "6) Which of the following is not true about metacognition?", "options": ["A. allows people to be dependent on others for their learning", "B. often referred to as “thinking about thinking”", "C. is crucial for efficient independent learning because it fosters self-reflection", "D. is a regulatory system that helps a person understand and control his or her own cognitive performance", "E. Metacognition"], "answer": "A"},
+            {"text": "7) Which of the following is not an effective way to develop reflective thinking?", "options": ["A. asking questions", "B. self-questioning", "C. negotiated learning", "D. avoiding reflective discussions"], "answer": "D"},
+            {"text": "8) Which of the following is not true about creative thinking?", "options": ["A. It is the ability to consider something in a new way", "B. It is not a skill anybody can develop", "C. It is the process of nurturing our imagination", "D. It is all about developing innovative solutions to problems.", "E. It requires a compilation of analytical, problem-solving, organizational and communication skills"], "answer": "B"},
+            {"text": "9) The ___ stage of the creative thinking process refers to the ‘’eureka’’ moment.", "options": ["A. insight", "B. incubation", "C. evaluation", "D. preparation", "E. elaboration"], "answer": "A"},
+            {"text": "10) In a concept map, two nodes connected with a labeled arrow are called a ___.", "options": ["A. preposition", "B. nodal link", "C. schema", "D. proposition"], "answer": "D"}
+          ],
+          "week5": [
+            {"text": "1) Which of the following is not a causal factor for extrinsic motivation?", "options": ["A. rewards", "B. social pressure", "C. curiosity", "D. financial gain", "E. punishment"], "answer": "C"},
+            {"text": "2) ___ refers to realizing the value of developing a skill/behavior.", "options": ["A. Amotivation", "B. Identified regulation", "C. Introjected regulation", "D. Motivational learning"], "answer": "B"},
+            {"text": "3) Drive theory is a psychological concept that attempts to explain why and how people behave in the ways they do. It is given by ___.", "options": ["A. Murray", "B. Hull", "C. Atkinson", "D. Zajonc"], "answer": "B"},
+            {"text": "4) ___ theory that suggests that people are motivated to take action in order to receive a reward and is based on the idea of operant conditioning.", "options": ["A. Incentive", "B. Arousal", "C. Goal setting", "D. None of the given"], "answer": "A"},
+            {"text": "5) The Yerkes Dodson law gives ___ relationship between arousal and performance.", "options": ["A. inverted U shaped", "B. linear", "C. no", "D. parabolic"], "answer": "A"},
+            {"text": "6) The expectancy theory is based on the assumption that ___.", "options": ["A. our behavior is based on making a conscious choice from a set of possible alternative behaviors", "B. individuals are motivated to seek out stimulation when they have low levels of arousal, but will become bored and unmotivated when they become too highly aroused", "C. biological needs produce unpleasant states of arousal which people seek to reduce", "D. none of the given"], "answer": "A"},
+            {"text": "7) Valence, or the perceived value of reward, would have ___ value if one wants to avoid that reward.", "options": ["A. one", "B. zero", "C. positive", "D. negative"], "answer": "D"},
+            {"text": "8) Which of the following is not true about Maslow’s need hierarchy?", "options": ["A. Needs lower down in the hierarchy must be satisfied before individuals can attend to higher needs", "B. Safety needs lie at the bottom of the pyramid", "C. Deficiency needs are concerned with basic survival a", "D. Growth needs are more psychological needs", "E. Motivation is seen as being not just concerned with tension reduction and survival but also with human growth and development"], "answer": "B"},
+            {"text": "9) Self-Determination Theory differentiates between ___ and ___ motivation types.", "options": ["A. autonomous and controlled", "B. autonomous and intrinsic", "C. controlled and extrinsic", "D. introjected and extrinsic", "E. introjected and intrinsic"], "answer": "A"},
+            {"text": "10) In achievement motivation, the motive to avoid failure often consists of ___.", "options": ["A. worries about the consequences of failing", "B. self-criticism", "C. accelerated heart rate", "D. all of the given"], "answer": "D"}
+          ],
+          "week6": [
+            {"text": "1) Daniel Goleman’s work in emotional intelligence (EI) has outlined ___ main areas of this intelligence.", "options": ["A. three", "B. four", "C. five", "D. six"], "answer": "C"},
+            {"text": "2) Which of the following statements is not true?", "options": ["A. Experts even suggested that emotional intelligence/ EQ, is more important than IQ/academic intelligence", "B. An individual with high EI is not only aware of what emotions they are feeling but can put words to their feelings", "C. Studies show that EI does not impact aspects of one’s life like academic performance", "D. Peter Salovey and John Mayer were the first to develop a psychological theory of emotional intelligence."], "answer": "C"},
+            {"text": "3) ___ refers to how tuned to the emotions of others a person is.", "options": ["A. Empathy", "B. Motivation", "C. Emotional literacy", "D. Self regulation"], "answer": "A"},
+            {"text": "4) The following are advantages of developing emotional intelligence, except------", "options": ["A. Being able to accept criticism and responsibility", "B. Knowing why we do the things we do", "C. Being able to say no when we need to", "D. Being able to hide our feelings from others"], "answer": "D"},
+            {"text": "5) The Pyramid of Emotional Intelligence is also known as the ___ layer model.", "options": ["A. nine", "B. five", "C. seven", "D. eleven"], "answer": "A"},
+            {"text": "6) EI can be developed at any stage of life through self-effort & training.", "options": ["A. True", "B. False"], "answer": "A"},
+            {"text": "7) When someone engages in___, they can regulate their emotions to ensure that others feel more comfortable.", "options": ["A. emotional exhaustion", "B. emotional literacy", "C. empathy", "D. emotional labor"], "answer": "D"},
+            {"text": "8) The management of emotions is ___.", "options": ["A. a private act", "B. influenced by cultural and social norms", "C. done by actively shaping and directing feelings", "D. all of the given"], "answer": "D"},
+            {"text": "9) ___ is seen when workers change their outward emotional expressions but do not attempt to feel the emotions that they are displaying.", "options": ["A. deep acting", "B. emotional contagion", "C. surface acting", "D. emotional literacy"], "answer": "C"},
+            {"text": "10) The concept of emotional contagion can be linked to biological basis of ___.", "options": ["A. emotional neurons", "B. mirror neurons", "C. contagious neurons", "D. None of the given"], "answer": "B"}
+          ],
+          "week7": [
+            {"text": "1) ___ defined learning as ‘a change in human disposition or capacity that persists over a period of time and is not simply ascribable to processes of growth.", "options": ["A. Bloom", "B. Dewey", "C. Gagne", "D. Kolb"], "answer": "C"},
+            {"text": "2) The principles of contiguity (how close in time two events must be for a bond to be formed) and reinforcement (any means of increasing the likelihood that an event will be repeated) are central to explaining the learning process in the ___ orientation to learning.", "options": ["A. Cognitive", "B. Humanistic", "C. Social and social-constructivist", "D. Behaviorist"], "answer": "D"},
+            {"text": "3) Which of the following is not true about humanistic orientations to learning?", "options": ["A. It has a quality of personal involvement", "B. It is self-initiated", "C. It is pervasive", "D. The locus of evaluation resides definitely outside the learner"], "answer": "D"},
+            {"text": "4) The concept of situated learning is studied under which school of thought of learning theories?", "options": ["A. behaviorist", "B. cognitive", "C. humanistic", "D. social"], "answer": "D"},
+            {"text": "5) Which of the following is not one of the individual variable factors affecting learning?", "options": ["A. ergonomics", "B. interest", "C. endurance", "D. ego", "E. perception"], "answer": "A"},
+            {"text": "6) ___ learners prefer maps, graphs, diagrams and charts to learn.", "options": ["A. Visual", "B. Solitary", "C. Kinesthetic", "D. Auditory"], "answer": "A"},
+            {"text": "7) ___ learners search for connections, causes, patterns, and results in their learning.", "options": ["A. linguistic", "B. kinesthetic", "C. visual", "D. logical"], "answer": "D"},
+            {"text": "8) Effective instruction is ___.", "options": ["A. interactive, generative and dynamic", "B. designed to accommodate student learning needs and styles", "C. guided by general pedagogical approaches", "D. eclectic", "E. all of the given"], "answer": "E"},
+            {"text": "9) ___ role of the trainer consists of transmitting information about a subject to the audience.", "options": ["A. expert", "B. instructor", "C. facilitator", "D. co-learner"], "answer": "A"},
+            {"text": "10) Which of the following is not a component of the ADDIE model?", "options": ["A. analysis", "B. integration", "C. development", "D. evaluation"], "answer": "B"}
+          ],
+          "week8": [
+            {"text": "1) The word ‘pedagogy’ has been derived from the Greek word “pedagogue” which stands for___.", "options": ["A. the science of learning", "B. the art of observing", "C. the art of teaching children", "D. none of the given"], "answer": "C"},
+            {"text": "2) Which of the following statements is not true about pedagogy?", "options": ["A. It assists both students and teachers in gaining an in-depth understanding of fundamental material.", "B. It is about suppressing responses from learners", "C. It enhances the student-teacher relationship", "D. It enables teachers to influence student learning with an intention to capture the attention of students"], "answer": "B"},
+            {"text": "3) Which of the following is not a pedagogical approach in teaching?", "options": ["A. reflective", "B. collective", "C. collaborative", "D. integrative"], "answer": "B"},
+            {"text": "4) ___ is a form of active learning that starts by posing questions, problems or scenarios rather than simply presenting established facts or portraying a smooth path to knowledge.", "options": ["A. constructivist learning", "B. passive learning", "C. inquiry-based learning", "D. metalearning"], "answer": "C"},
+            {"text": "5) Which of the following is a primary role of the instructor in experiential learning?", "options": ["A. posing problems", "B. providing solutions", "C. blurring boundaries", "D. none of the given"], "answer": "A"},
+            {"text": "6) The ‘’what is important?” stage of the experiential learning process refers to the ___ stage", "options": ["A. processing", "B. generalizing", "C. application", "D. reflecting"], "answer": "A"},
+            {"text": "7) The ___ learning style as given by Kolb suggests that these individuals prefer to look at things from multiple perspectives and prefer to watch rather than do.", "options": ["A. Assimilating", "B. Accommodating", "C. Converging", "D. Diverging"], "answer": "D"},
+            {"text": "8) The following factors influence preferred learning styles except___", "options": ["A. career choice", "B. personality", "C. educational specialization", "D. genes"], "answer": "D"},
+            {"text": "9) Integrative learning often involves three steps. Which of the following is not one of them?", "options": ["A. collaboration", "B. integrative enquiry", "C. application and transfer", "D. reflection"], "answer": "A"},
+            {"text": "10) In transformative learning, ___ includes a student’s habit of the mind, as well as a personal point of view.", "options": ["A. intentional content", "B. frame of reference", "C. frame of context", "D. none of the given"], "answer": "B"}
+          ],
+          "week9": [
+            {"text": "1) E-learning implies ___ learning", "options": ["A. mentor assisted", "B. teacher enhanced", "C. computer enhanced", "D. electricity enhanced"], "answer": "C"},
+            {"text": "2) ___ type of e-learning is highly interactive, which includes graphics, video, audio and games too.", "options": ["A. text driven", "B. simulation", "C. interactive", "D. none of the given"], "answer": "B"},
+            {"text": "3) Which of the following is not true about e-learning?", "options": ["A. one can have access to the content any number of times", "B. it helps in developing new policies", "C. it saves time for the students, they don’t need to travel to the institution", "D. it is targeted to cater to the needs of students specifically"], "answer": "D"},
+            {"text": "4) As learning depends on the learner’s prior experience, and no two learners will have the same experiences, new information will be dealt with in different ways by different learners. This statement means that learning is ___.", "options": ["A. goal-oriented", "B. dependent on self-awareness", "C. social", "D. idiosyncratic"], "answer": "D"},
+            {"text": "5) Which of the following is a way of facilitating the social dimension to learning?", "options": ["A. e-mails", "B. online discussions", "C. virtual communities", "D. all of the given"], "answer": "D"},
+            {"text": "6) We can say that when we're good at something after practice, it's usually because ___", "options": ["A. our brain has become automated", "B. our brain has released better chemicals", "C. our brain has made stronger connections with this information", "D. our brain has prioritized this information over others"], "answer": "C"},
+            {"text": "7) Learners may multitask when engaging in an online course, which could be resulting in ___.", "options": ["A. hyperfocus", "B. better retrieval", "C. shorter attention spans", "D. None of the given"], "answer": "C"},
+            {"text": "8) The cognitive load theory suggests that when we overload our___, we are unable to acquire and process new information.", "options": ["A. sensory memory", "B. encoding", "C. retrieval", "D. working memory"], "answer": "D"},
+            {"text": "9) There are five critical aspects of psychology which are needed to guarantee the implementation of successful eLearning. Which of the following is not one of them?", "options": ["A. evolution", "B. self-discipline", "C. stress", "D. emotion"], "answer": "A"},
+            {"text": "10) ___ is a learning tool, because the explicit navigation of the topic and association types might enable meaningful learning and it helps to reduce the cognitive loads caused by E-learning content and constant attention.", "options": ["A. topic map", "B. schema", "C. prototype", "D. instructional map"], "answer": "A"}
+          ],
+          "week10": [
+            {"text": "1) The Readiness Model for New Normal in Education designed by many educational institutions caters to the following components except ___.", "options": ["A. parent readiness", "B. learner readiness", "C. society readiness", "D. teacher readiness"], "answer": "C"},
+            {"text": "2) In 2018, Global Education and Skills Forum noted that the ‘future’ teacher would need some skills to thrive in the 21st century. Which of the following is not one of them?", "options": ["A. Being a facilitator", "B. Internal focus", "C. Strong social skills", "D. Data analysis"], "answer": "B"},
+            {"text": "3) Which of the following impacts student learning?", "options": ["A. Their perception about their intelligence and ability", "B. Prior knowledge", "C. Their context", "D. All of the given"], "answer": "D"},
+            {"text": "4) Which of the following statements is not true?", "options": ["A. Techniques linked to self-control contribute to more effective learning if taught and applied correctly", "B. Student creativity can be encouraged.", "C. Clear, explanatory and timely feedback to students is important for learning", "D. Students tend to enjoy learning and have better outcomes when their motivation is more extrinsic than intrinsic"], "answer": "D"},
+            {"text": "5) Both formative and summative assessment are important and useful, provided they are applied and interpreted appropriately.", "options": ["A. True", "B. False"], "answer": "A"},
+            {"text": "6) Individual differences are the unique ways each human being differs from another. It can be handled through using different techniques. Which of the following is not one of them?", "options": ["A. observation", "B. sociograms", "C. rating scales", "D. ignorance"], "answer": "D"},
+            {"text": "7) Clapping is an example of ___ reward.", "options": ["A. tangible", "B. financial", "C. social", "D. none of the given"], "answer": "C"},
+            {"text": "8) ___ is the process of judging the value or worth of an individual's achievements or characteristics.", "options": ["A. Goal-setting", "B. Classroom conduct", "C. Formation", "D. Evaluation"], "answer": "D"},
+            {"text": "9) ___ refers to the frequent, interactive assessment of student progress to identify learning needs and shape teaching.", "options": ["A. Formative assessment", "B. Summative assessment", "C. Collective assessment", "D. None of the given"], "answer": "A"},
+            {"text": "10) ‘’That is an intelligent response, well done’’ is an example of a ___ level feedback.", "options": ["A. Task-level", "B. Process-level", "C. Facilitator-level", "D. Personal-level"], "answer": "D"}
+          ],
+          "week11": [
+            {"text": "1) ___ refers to a complex set of mental abilities underlying social stimulus perception, processing, interpretation, and response.", "options": ["A. social schema", "B. emotional cognition", "C. social cognition", "D. emotional schema"], "answer": "C"},
+            {"text": "2) Piaget’s conception of ___ views information inconsistent with an individual’s cognitive structures as an initiator for assimilation and accommodation processes.", "options": ["A. assimilation and accommodation schema", "B. cognitive determinism", "C. reciprocal dynamism", "D. cognitive conflict"], "answer": "D"},
+            {"text": "3) During the earliest stages of development, children see the world from their own perspective and struggle to think about how other people may view the world. This highlights that initially, children are ___.", "options": ["A. egocentric", "B. idiosyncratic", "C. egoistic", "D. egomaniac"], "answer": "A"},
+            {"text": "4) Which of the following is false regarding social cognition?", "options": ["A. It develops in childhood and adolescence", "B. When looking at a social situation, any two people may have wildly different interpretations.", "C. It includes complex abilities like theory of mind", "D. There are no cultural differences in social cognition"], "answer": "D"},
+            {"text": "5) Social processes influence how information is selected, organized, integrated, and retrieved. This highlights the ___ hypothesis.", "options": ["A. social cue", "B. cognitive influence", "C. schema influence", "D. social mediation"], "answer": "B"},
+            {"text": "6) The social cognitive theory is developed by ___.", "options": ["A. Watson", "B. Piaget", "C. Bandura", "D. Freud"], "answer": "C"},
+            {"text": "7) ___ refers to the internal or external responses to a person's behavior that affect the likelihood of continuing or discontinuing the behavior.", "options": ["A. modeling", "B. schemas", "C. awards", "D. reinforcements"], "answer": "D"},
+            {"text": "8) Observational learning occurs through the sequence of ___ number of processes. One of those is attentional processes.", "options": ["A. four", "B. five", "C. six", "D. seven"], "answer": "A"},
+            {"text": "9) The ___ model of observational learning involves an actual individual demonstrating or acting out a behavior.", "options": ["A. live", "B. symbolic", "C. verbal instructional", "D. contextual"], "answer": "A"},
+            {"text": "10) ___ suggests that our behavior, personal factors, and environmental factors all influence each other.", "options": ["A. environmental dynamism", "B. reciprocal determinism", "C. collective determinism", "D. reciprocal dynamism"], "answer": "B"}
+          ]
+        }
+        </script>
+        <div id="quiz-sections">
+            <p style="text-align: center; font-style: italic; color: #666;">Select a week from the navigation bar to start the quiz.</p>
+        </div>
+
+    </div>
+
+    <script>
+        const quizData = JSON.parse(document.getElementById('quiz-data').textContent);
+        const quizSectionsContainer = document.getElementById('quiz-sections');
+        const letterMap = ['A', 'B', 'C', 'D', 'E']; // Used to assign letters to shuffled options
+
+        // --- Core Utility Function: Fisher-Yates Shuffle Algorithm ---
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // --- 1. RENDER FUNCTION: Generates the HTML for a selected week ---
+        function renderWeek(weekId) {
+            let questions = quizData[weekId];
+            if (!questions) return;
+            
+            // 1. Shuffle the Questions in the array (only for this view)
+            shuffleArray(questions);
+
+            let html = `<div class="week-section" id="${weekId}"><h2>${weekId.replace('week', 'Assignment ')} Questions</h2>`;
+
+            questions.forEach((q, index) => {
+                const questionNumber = index + 1; // Sequential numbering for readability
+                const questionId = `${weekId}_q${questionNumber}`;
+                
+                // Get original options and correct answer text
+                const originalOptions = q.options;
+                const correctAnswerText = originalOptions.find(opt => opt.startsWith(q.answer));
+                
+                // 2. Shuffle the Options
+                const shuffledOptions = shuffleArray([...originalOptions]);
+                
+                // Build the question HTML
+                html += `<div class="question-container" id="${questionId}">
+                            <p>${questionNumber}. ${q.text}</p>`;
+
+                shuffledOptions.forEach((optionText, optIndex) => {
+                    const optionLetter = letterMap[optIndex];
+                    const isCorrect = (optionText === correctAnswerText);
+                    
+                    // The onclick function passes the shuffled option's letter and whether it's the correct one
+                    html += `<div class="option" onclick="checkAnswer('${questionId}', '${optionLetter}', ${isCorrect})">
+                                ${optionLetter}. ${optionText.substring(optionText.indexOf('.') + 1).trim()}
+                            </div>`;
+                });
+
+                html += `</div>`; // Close question-container
+            });
+
+            html += `</div>`; // Close week-section
+            return html;
+        }
+
+        // --- 2. DISPLAY FUNCTION: Handles the navigation and rendering ---
+        function showWeek(weekId) {
+            // Remove all existing content
+            quizSectionsContainer.innerHTML = '';
+            
+            // Generate and inject the new, shuffled content
+            const newWeekHTML = renderWeek(weekId);
+            quizSectionsContainer.innerHTML = newWeekHTML;
+            
+            // Scroll smoothly to the new section
+            const targetElement = document.getElementById(weekId);
+            if (targetElement) {
+                targetElement.style.display = 'block'; // Make the section visible
+                targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        // --- 3. ANSWER CHECK FUNCTION: The interactive feedback ---
+        function checkAnswer(questionId, selectedOption, isCorrect) {
+            const questionDiv = document.getElementById(questionId);
+            
+            if (questionDiv.classList.contains('answered')) {
+                return;
+            }
+            
+            questionDiv.classList.add('answered');
+
+            const options = questionDiv.querySelectorAll('.option');
+            options.forEach(option => {
+                // Get the option letter from the HTML text (e.g., 'A')
+                const optionLetter = option.textContent.trim().charAt(0);
+                
+                // The correct option is determined by finding the element that was marked as correct during rendering
+                const wasRenderedCorrect = option.getAttribute('onclick').includes(', true)');
+
+                if (wasRenderedCorrect) {
+                    // Always show the correct option as green
+                    option.classList.add('correct');
+                } else if (optionLetter === selectedOption && !isCorrect) {
+                    // Show the user's selected (and incorrect) option as red
+                    option.classList.add('incorrect');
+                }
+                
+                // Remove the click handler after answering to lock the question
+                option.onclick = null;
+            });
+        }
+    </script>
+
+</body>
+</html>
